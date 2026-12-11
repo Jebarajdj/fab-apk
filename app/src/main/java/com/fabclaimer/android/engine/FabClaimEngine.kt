@@ -125,7 +125,7 @@ class FabClaimEngine(
     }
 
     suspend fun addSniperTarget(rawUrl: String): Boolean = withContext(Dispatchers.IO) {
-        val m = Regex("(listings|bundles)/([0-9a-f\-]{36})", RegexOption.IGNORE_CASE).find(rawUrl)
+val m = Regex("(listings|bundles)/([0-9a-f-]{36})", RegexOption.IGNORE_CASE).find(rawUrl)
             ?: return@withContext false
         val isBundle = m.groupValues[1].equals("bundles", ignoreCase = true)
         val id = m.groupValues[2].lowercase()
